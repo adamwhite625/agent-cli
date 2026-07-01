@@ -1,0 +1,11 @@
+[project]
+name = "voice-cli-agent"
+version = "0.1.0"
+description = "A next-generation AI-powered CLI"
+authors = [{name = "Admin"}]
+requires-python = ">=3.11"
+dependencies = []
+
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
