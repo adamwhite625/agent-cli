@@ -1,16 +1,15 @@
 """
-Chứa các Custom Exception (Lỗi tuỳ chỉnh) dùng chung cho toàn bộ dự án.
-Việc tạo các Exception riêng giúp việc bắt lỗi (try-except) chính xác hơn thay vì dùng Exception chung chung.
+Defines custom exceptions used throughout the application.
 """
 
 class VoiceCLIError(Exception):
-    """Lớp Exception gốc cho toàn bộ ứng dụng."""
+    """Base exception class for the application."""
     pass
 
 class ConfigurationError(VoiceCLIError):
-    """Lỗi xảy ra khi đọc hoặc xác thực cấu hình (thiếu biến môi trường, sai format)."""
+    """Raised when application configuration is missing or invalid."""
     pass
 
 class LLMConnectionError(VoiceCLIError):
-    """Lỗi xảy ra khi không thể kết nối tới LLM Provider (timeout, sai API key)."""
+    """Raised when connection to the LLM provider fails."""
     pass
