@@ -9,3 +9,6 @@ dependencies:
     - uv
     - ruff
     - pytest
+    - pydantic>=2.0.0
+    - pydantic-settings>=2.0.0
+    - loguru>=0.7.0
