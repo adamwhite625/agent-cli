@@ -1,9 +1,12 @@
 """
 Main entry point for the Voice CLI Agent application.
 """
+
 import sys
-from src.infrastructure.logger import app_logger
+
 from src.cli.app import start_app
+from src.infrastructure.logger import app_logger
+
 
 def main():
     """
@@ -20,6 +23,7 @@ def main():
         sys.exit(1)
     finally:
         app_logger.info("Voice CLI Agent shut down successfully.")
+
 
 if __name__ == "__main__":
     main()
