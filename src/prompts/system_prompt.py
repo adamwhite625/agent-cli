@@ -2,10 +2,11 @@
 Defines the core instructions and personality for the AI Agent.
 """
 
+
 def get_system_prompt() -> str:
     """
     Returns the foundational system prompt that dictates the agent's behavior.
-    
+
     Returns:
         str: The system prompt text.
     """
