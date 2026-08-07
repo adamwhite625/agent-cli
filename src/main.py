@@ -9,9 +9,7 @@ from src.infrastructure.logger import app_logger
 
 
 def main():
-    """
-    Initializes and starts the application.
-    """
+    """Initializes and starts the application with graceful shutdown handling."""
     app_logger.info("Starting Voice CLI Agent...")
     try:
         start_app()
@@ -27,3 +25,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

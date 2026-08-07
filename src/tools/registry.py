@@ -30,11 +30,32 @@ class ToolRegistry:
 
 
 def create_default_registry() -> ToolRegistry:
-    """Instantiates a ToolRegistry populated with core default tools."""
+    """Instantiates a ToolRegistry populated with all built-in tools."""
+    from src.tools.docker import DockerTool
     from src.tools.file_system import FileSystemTool
+    from src.tools.git import GitTool
     from src.tools.terminal import TerminalTool
 
     registry = ToolRegistry()
     registry.register(TerminalTool())
     registry.register(FileSystemTool())
+    registry.register(GitTool())
+    registry.register(DockerTool())
+
+    app_logger.info(
+        f"Tool registry initialized with {len(registry.list_tools())} tools: "
+        f"{registry.list_tools()}"
+    )
     return registry
+
+
+def create_registry_with_rag(vector_store) -> ToolRegistry:
+    """Creates a registry with all default tools plus the CodeSearchTool."""
+    from src.tools.code_search import CodeSearchTool
+
+    registry = create_default_registry()
+    registry.register(CodeSearchTool(vector_store))
+
+    app_logger.info("CodeSearchTool added to registry.")
+    return registry
+

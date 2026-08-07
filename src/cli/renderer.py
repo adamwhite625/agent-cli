@@ -17,6 +17,9 @@ def print_welcome():
         "- `/help`: Show this help message\n"
         "- `/clear`: Clear conversation history\n"
         "- `/model`: Show current LLM model\n"
+        "- `/history`: View current conversation history\n"
+        "- `/sessions`: Browse past conversation sessions\n"
+        "- `/index`: Index the codebase for semantic search\n"
         "- `/exit` or `/quit`: Exit the application"
     )
     console.print(

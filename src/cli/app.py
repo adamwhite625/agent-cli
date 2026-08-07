@@ -6,10 +6,12 @@ import asyncio
 
 from prompt_toolkit import PromptSession
 from prompt_toolkit.patch_stdout import patch_stdout
+from rich.live import Live
+from rich.markdown import Markdown
 
 from src.agent.orchestrator import AgentOrchestrator
 from src.cli.commands import handle_slash_command
-from src.cli.renderer import print_assistant_message, print_error, print_welcome
+from src.cli.renderer import get_console, print_error, print_welcome
 from src.conversation.manager import ConversationManager
 from src.domain.message import Role
 from src.infrastructure.llm.factory import get_llm_provider
@@ -18,13 +20,14 @@ from src.tools.registry import create_default_registry
 
 
 async def chat_loop():
-    """Runs the interactive chat loop with agentic capabilities."""
+    """Runs the interactive chat loop with agentic capabilities and streaming output."""
     print_welcome()
 
     conv_manager = ConversationManager()
     llm_provider = get_llm_provider()
     tool_registry = create_default_registry()
     agent = AgentOrchestrator(llm_provider, tool_registry)
+    console = get_console()
     session = PromptSession()
 
     while True:
@@ -42,11 +45,22 @@ async def chat_loop():
             conv_manager.add_message(Role.USER, user_input)
             context = conv_manager.get_context_for_llm()
 
-            response = await agent.run(context)
+            # Stream the final response with live Markdown rendering
+            current_response = ""
+            with Live(
+                Markdown("..."), console=console, refresh_per_second=15
+            ) as live:
+                try:
+                    async for chunk in agent.run_stream(context):
+                        current_response += chunk
+                        live.update(Markdown(current_response))
+                except Exception as e:
+                    live.update(Markdown(f"**Error during generation:** {str(e)}"))
+                    raise e
 
-            if response:
-                print_assistant_message(response)
-                conv_manager.add_message(Role.ASSISTANT, response)
+            # Save assistant response to history
+            if current_response:
+                conv_manager.add_message(Role.ASSISTANT, current_response)
 
         except (KeyboardInterrupt, EOFError):
             handle_slash_command("/exit", conv_manager)
@@ -62,3 +76,4 @@ def start_app():
         asyncio.run(chat_loop())
     except KeyboardInterrupt:
         pass
+
