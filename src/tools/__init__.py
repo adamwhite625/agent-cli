@@ -5,6 +5,7 @@ from src.tools.file_system import FileSystemTool
 from src.tools.git import GitTool
 from src.tools.registry import ToolRegistry, create_default_registry, create_registry_with_rag
 from src.tools.terminal import TerminalTool
+from src.tools.web_search import WebSearchTool
 
 __all__ = [
     "BaseTool",
@@ -17,5 +18,6 @@ __all__ = [
     "GitTool",
     "DockerTool",
     "CodeSearchTool",
+    "WebSearchTool",
 ]
 

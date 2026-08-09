@@ -9,6 +9,7 @@ class AppSettings(BaseSettings):
     """
 
     OPENAI_API_KEY: str = ""
+    TINYFISH_API_KEY: str = ""
     LLM_PROVIDER: str = "openai"
     LLM_MODEL: str = "gpt-4o-mini"
 
