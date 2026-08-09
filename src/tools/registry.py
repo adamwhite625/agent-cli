@@ -31,6 +31,7 @@ class ToolRegistry:
 
 def create_default_registry() -> ToolRegistry:
     """Instantiates a ToolRegistry populated with all built-in tools."""
+    from src.infrastructure.config import config
     from src.tools.docker import DockerTool
     from src.tools.file_system import FileSystemTool
     from src.tools.git import GitTool
@@ -41,6 +42,13 @@ def create_default_registry() -> ToolRegistry:
     registry.register(FileSystemTool())
     registry.register(GitTool())
     registry.register(DockerTool())
+
+    # Register web search only when API key is available
+    if config.TINYFISH_API_KEY:
+        from src.tools.web_search import WebSearchTool
+
+        registry.register(WebSearchTool())
+        app_logger.info("WebSearchTool enabled (TinyFish API key found).")
 
     app_logger.info(
         f"Tool registry initialized with {len(registry.list_tools())} tools: "
