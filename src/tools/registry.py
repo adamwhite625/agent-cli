@@ -67,3 +67,16 @@ def create_registry_with_rag(vector_store) -> ToolRegistry:
     app_logger.info("CodeSearchTool added to registry.")
     return registry
 
+
+async def load_mcp_tools(registry: ToolRegistry, client_manager) -> None:
+    """Fetches tools from the initialized MCP client manager and registers them."""
+    await client_manager.initialize_all()
+    mcp_tools = client_manager.get_all_tools()
+    
+    for tool in mcp_tools:
+        registry.register(tool)
+        
+    if mcp_tools:
+        app_logger.info(f"Registered {len(mcp_tools)} MCP tools into the registry.")
+
+
