@@ -10,6 +10,8 @@ class AppSettings(BaseSettings):
 
     OPENAI_API_KEY: str = ""
     TINYFISH_API_KEY: str = ""
+    GITHUB_PERSONAL_ACCESS_TOKEN: str = ""
+    POSTGRES_DATABASE_URL: str = ""
     LLM_PROVIDER: str = "openai"
     LLM_MODEL: str = "gpt-4o-mini"
 
